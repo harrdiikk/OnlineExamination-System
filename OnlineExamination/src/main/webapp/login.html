@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Student Login</h1>
+
+    <form action="login" method="post">
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p>Don't have an account?
+        <a href="register.html">Register Here</a>
+    </p>
+
+    <p id="error" style="color:red;"></p>
+
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+if (params.get("error") === "invalid") {
+    document.getElementById("error").textContent =
+        "Invalid email or password!";
+}
+</script>
+
+</body>
+</html>
